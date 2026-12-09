@@ -1,117 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NatThar GameFi</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100b20"><title>NatThar — GameFi</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:#0d1220;
-  color:white;
-  font-family:Arial,sans-serif;
-  padding:22px;
-}
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin:12px 0 28px;
-}
-.logo{font-size:25px;font-weight:bold;color:#b79aff}
-.online{color:#55e6a5;font-size:12px}
-.balance{
-  background:linear-gradient(135deg,#7045d9,#302b78);
-  padding:25px;border-radius:20px;
-  margin-bottom:22px;
-}
-.balance small{color:#ded4ff}
-.amount{font-size:30px;font-weight:bold;margin:12px 0}
-.label{color:#cfc3ff;font-size:13px}
-h3{margin:22px 0 14px}
-.grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:13px;
-}
-.item{
-  background:#1a2235;
-  border:1px solid #29334b;
-  border-radius:16px;
-  padding:20px 12px;
-  text-align:center;
-}
-.emoji{font-size:30px;margin-bottom:10px}
-.item p{font-weight:bold}
-.item small{color:#9da9c0}
-button{
-  border:0;border-radius:12px;
-  padding:14px;color:white;
-  background:#7954e8;font-weight:bold;
-  width:100%;margin-top:14px;
-}
-.notice{
-  background:#1a2235;padding:16px;
-  border-radius:14px;margin-top:22px;
-  color:#aebbd2;font-size:13px;
-}
-footer{
-  display:flex;justify-content:space-around;
-  padding:22px 0;color:#aebbd2;
-  font-size:12px;margin-top:20px;
-}
-</style>
-</head>
-<body>
-
-<header>
-  <div class="logo">🎮 NatThar</div>
-  <div class="online">● ONLINE</div>
-</header>
-
-<section class="balance">
-  <small>YOUR COIN BALANCE</small>
-  <div class="amount">0 GCOIN</div>
-  <div class="label">Welcome to your gaming world!</div>
-</section>
-
-<h3>Explore NatThar</h3>
-
-<section class="grid">
-  <div class="item">
-    <div class="emoji">🎮</div>
-    <p>Games</p>
-    <small>Play & Earn</small>
-  </div>
-  <div class="item">
-    <div class="emoji">🛒</div>
-    <p>Market</p>
-    <small>Coin Trading</small>
-  </div>
-  <div class="item">
-    <div class="emoji">💰</div>
-    <p>Wallet</p>
-    <small>Your Balance</small>
-  </div>
-  <div class="item">
-    <div class="emoji">👤</div>
-    <p>Profile</p>
-    <small>Your Account</small>
-  </div>
-</section>
-
-<div class="notice">
-  🚀 Welcome to NatThar GameFi!
-  <br><br>
-  Play games, collect GCOIN and explore rewards.
+:root{color-scheme:dark;--bg:#0d0918;--panel:#191329;--panel2:#211938;--gold:#f5c96a;--muted:#a69ab9;--purple:#9b70ff;--line:#302448}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#38215d 0,transparent 45%),var(--bg);color:#fff;font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding-bottom:92px}
+.app{max-width:520px;margin:auto;padding:20px 17px 30px}.top{display:flex;justify-content:space-between;align-items:center;margin:5px 0 22px}.brand{font-size:23px;font-weight:900;letter-spacing:.3px}.brand b{color:var(--gold)}.status{font-size:11px;color:#7ce5b2;background:#173326;padding:7px 10px;border-radius:20px}
+.eyebrow{font-size:11px;letter-spacing:1.7px;color:var(--muted);font-weight:700}.hero{position:relative;overflow:hidden;background:linear-gradient(130deg,#6843b4,#302052 70%,#211734);border:1px solid #7654a9;border-radius:23px;padding:22px;margin-bottom:22px;box-shadow:0 16px 45px #0005}.hero:after{content:"✦";position:absolute;right:24px;top:18px;font-size:76px;color:#ffffff18}.balance{font-size:35px;font-weight:900;margin:9px 0 4px}.coin{color:var(--gold)}.hero-foot{display:flex;justify-content:space-between;align-items:center;color:#d9ccef;font-size:12px}.pill{background:#ffffff18;border:1px solid #ffffff22;padding:7px 11px;border-radius:20px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 13px}.section-head h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tile,.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px}.tile{padding:17px;min-height:112px;cursor:pointer}.tile:active,.nav button:active{transform:scale(.98)}.tile .emoji{font-size:27px}.tile strong{display:block;margin:9px 0 3px}.tile small{color:var(--muted)}
+.panel{padding:16px;margin-top:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.avatar{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#a77cff,#57369a);font-size:20px}.profile{display:flex;align-items:center;gap:12px}.action{border:0;background:linear-gradient(110deg,#a47aff,#7048ca);color:white;font-weight:800;padding:11px 15px;border-radius:12px;cursor:pointer}.gold{color:var(--gold)}.page{display:none}.page.active{display:block}.listrow{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.listrow:last-child{border:0}.rank{width:28px;text-align:center;color:var(--gold);font-weight:900}.grow{flex:1}.tabs{display:flex;gap:7px;margin:12px 0}.tab{flex:1;padding:9px 6px;border-radius:10px;background:#211936;border:1px solid var(--line);color:var(--muted);font-weight:700}.tab.active{background:#4b3476;color:#fff;border-color:#8d6bd0}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#110c1deF;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px max(8px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom));z-index:5}.navin{width:min(520px,100%);display:flex;justify-content:space-around}.nav button{border:0;background:none;color:#9588a9;font-size:10px;display:grid;gap:4px;justify-items:center;min-width:55px;cursor:pointer}.nav button span{font-size:20px}.nav button.active{color:var(--gold)}
+.notice{padding:13px;border-radius:13px;background:#211936;color:#c6b8dc;font-size:12px;line-height:1.6;margin-top:18px}
+input{width:100%;background:#100b1b;border:1px solid var(--line);border-radius:11px;padding:12px;color:white;margin:9px 0}
+@media(min-width:520px){.app{padding-top:28px}}
+</style></head>
+<body><main class="app">
+<header class="top"><div class="brand">✦ NAT<b>THAR</b></div><div class="status">● MINI APP</div></header>
+<section id="home" class="page active">
+<div class="hero"><div class="eyebrow">YOUR GCOIN BALANCE</div><div class="balance">0 <span class="coin">GCOIN</span></div><div class="hero-foot"><span>Welcome to your game world</span><span class="pill">My Wallet ↗</span></div></div>
+<div class="section-head"><h2>Explore NatThar</h2><span class="muted">Play • Earn • Enjoy</span></div>
+<div class="quick">
+<div class="tile" data-go="games"><div class="emoji">🎮</div><strong>Games</strong><small>Play your favourite games</small></div>
+<div class="tile" data-go="leaderboard"><div class="emoji">🏆</div><strong>Top Players</strong><small>See the leaderboard</small></div>
+<div class="tile" data-go="wallet"><div class="emoji">💎</div><strong>Wallet</strong><small>Your GCOIN activity</small></div>
+<div class="tile" data-go="referral"><div class="emoji">🎁</div><strong>Invite Friends</strong><small>Earn referral rewards</small></div>
 </div>
-
-<footer>
-  <span>🏠 Home</span>
-  <span>🎮 Games</span>
-  <span>📊 Market</span>
-  <span>👤 Profile</span>
-</footer>
-
-</body>
-</html>
+<div class="section-head"><h2>Daily activity</h2><span class="muted">Coming soon</span></div><div class="panel row"><div><strong>Daily tasks</strong><div class="muted">Complete tasks and collect rewards</div></div><span style="font-size:25px">📋</span></div>
+<div class="notice">This is the NatThar interface preview. GCOIN balances, rewards and game actions are not connected to a live backend yet.</div>
+</section>
+<section id="games" class="page"><div class="section-head"><h2>🎮 Games</h2><span class="muted">Game Arena</span></div><div class="quick">
+<div class="tile"><div class="emoji">⚡</div><strong>Tap Challenge</strong><small>Quick reaction game</small></div><div class="tile"><div class="emoji">🎡</div><strong>Lucky Spin</strong><small>Coming soon</small></div><div class="tile"><div class="emoji">💣</div><strong>Mines</strong><small>Coming soon</small></div><div class="tile"><div class="emoji">🚀</div><strong>Rocket</strong><small>Coming soon</small></div></div><div class="notice">Game rewards will remain disabled until secure server-side game validation is connected.</div></section>
+<section id="leaderboard" class="page"><div class="section-head"><h2>🏆 Top Players</h2><span class="muted">Leaderboard</span></div><div class="tabs"><button class="tab active">Coins</button><button class="tab">Energy</button><button class="tab">Referrals</button></div><div class="panel"><div class="listrow"><div class="rank">🥇</div><div class="avatar">👑</div><div class="grow"><strong>Top Player</strong><div class="muted">@player_one</div></div><strong class="gold">—</strong></div><div class="listrow"><div class="rank">🥈</div><div class="avatar">🦊</div><div class="grow"><strong>Player Two</strong><div class="muted">@player_two</div></div><strong>—</strong></div><div class="listrow"><div class="rank">🥉</div><div class="avatar">🐼</div><div class="grow"><strong>Player Three</strong><div class="muted">@player_three</div></div><strong>—</strong></div><p class="muted">Live rankings appear after player accounts are connected.</p></div></section>
+<section id="wallet" class="page"><div class="section-head"><h2>💎 Wallet</h2></div><div class="hero"><div class="eyebrow">AVAILABLE BALANCE</div><div class="balance">0 <span class="coin">GCOIN</span></div><div class="hero-foot">Virtual in-app currency</div></div><div class="panel"><strong>Recent activity</strong><p class="muted">No transactions yet.</p></div><div class="notice">GCOIN is currently a virtual in-app currency. No cash deposit or withdrawal feature is enabled.</div></section>
+<section id="referral" class="page"><div class="section-head"><h2>🎁 Invite Friends</h2></div><div class="panel"><div style="font-size:32px">👥</div><h3>Grow your team</h3><p class="muted">Invite friends to join NatThar. Referral rewards will be announced when enabled.</p><label class="muted">Your invite link</label><input readonly value="Connect Telegram to create your invite link"><button class="action" style="width:100%" disabled>Connect Telegram first</button></div><div class="quick"><div class="panel"><div class="muted">Invited friends</div><h2>0</h2></div><div class="panel"><div class="muted">Rewards earned</div><h2>0</h2></div></div></section>
+<section id="profile" class="page"><div class="section-head"><h2>👤 Profile</h2></div><div class="panel profile"><div class="avatar">👤</div><div><strong>Guest Player</strong><div class="muted">Telegram account not connected</div></div></div><div class="panel"><div class="row"><span class="muted">User ID</span><strong>—</strong></div><hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><div class="row"><span class="muted">Member since</span><strong>—</strong></div></div><div class="notice">Open NatThar from its Telegram bot to enable secure account sign-in.</div></section>
+</main>
+<nav class="nav"><div class="navin"><button class="active" data-go="home"><span>⌂</span>Home</button><button data-go="games"><span>🎮</span>Games</button><button data-go="leaderboard"><span>🏆</span>Ranks</button><button data-go="wallet"><span>💎</span>Wallet</button><button data-go="profile"><span>👤</span>Profile</button></div></nav>
+<script>
+const pages=[...document.querySelectorAll('.page')], nav=[...document.querySelectorAll('.nav button')];
+function go(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));nav.forEach(b=>b.classList.toggle('active',b.dataset.go===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>go(el.dataset.go)));
+document.querySelectorAll('.tabs .tab').forEach(t=>t.addEventListener('click',()=>{t.parentElement.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active')}));
+</script></body></html>
