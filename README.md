@@ -12,6 +12,7 @@ Telegram Mini App foundation with a mobile-first frontend, Express API, Supabase
    - `supabase/migrations/004_admin_review.sql`
    - `supabase/migrations/005_energy_leaderboards.sql`
    - `supabase/migrations/006_daily_checkin.sql`
+   - `supabase/migrations/007_more_games.sql`
 3. Configure these Vercel Environment Variables:
    - `TELEGRAM_BOT_TOKEN`: bot token from BotFather (server-side secret only).
    - `TELEGRAM_BOT_USERNAME`: bot username without the @ symbol.
@@ -29,6 +30,9 @@ Telegram Mini App foundation with a mobile-first frontend, Express API, Supabase
 - Referral: a new invited player is registered from Telegram's verified `start_param`. The referral qualifies when that player claims the Welcome task; the inviter then receives 25 GCOIN once.
 - Daily check-in: one claim per UTC day; rewards rise from 5 to 17 GCOIN over a seven-day streak.
 - Energy: starts at 100, regenerates by 1 every five minutes up to 100; Tap Challenge costs 5 energy.
+- Lucky Spin: costs 10 energy; server-selected rewards are 0, 2, 5, 10 or 25 GCOIN.
+- Mines: costs 8 energy; one of three server-selected tiles is safe and awards 12 GCOIN.
+- Rocket: costs 12 energy; server-selected rewards are 0, 3, 8 or 20 GCOIN.
 - Tap Challenge: one 10-second round; the server checks the challenge ownership, expiry, elapsed time, tap-count bounds and one-time use. Reward is capped at 10 GCOIN.
 - Tasks created by an admin require manual approval before GCOIN is credited. The admin console supports task review, task activation and balance adjustments.
 
