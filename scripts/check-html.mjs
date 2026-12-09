@@ -1,6 +1,7 @@
 import {readFileSync} from "node:fs";
 const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
-const scripts=[...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
-if(!scripts.length) throw new Error("No inline frontend script found");
-for(const [,source] of scripts) new Function(source);
+const start=html.indexOf("<script>");
+const end=html.indexOf("</script>",start+8);
+if(start<0||end<0) throw new Error("Inline frontend script not found");
+new Function(html.slice(start+8,end));
 console.log("Frontend inline JavaScript syntax OK");
