@@ -3,7 +3,7 @@ alter table public.tasks add column if not exists requires_approval boolean not 
 create unique index if not exists one_open_game_challenge_per_user on public.game_challenges(telegram_id) where used_at is null;
 create or replace function public.claim_task(p_telegram_id text,p_code text) returns bigint
 language plpgsql security definer set search_path=public as $$
-declare t tasks%rowtype; new_balance bigint; claim_status text;
+declare t tasks%rowtype; new_balance bigint; claim_status text; inviter text;
 begin
  if p_code='invite_friend' then raise exception 'task requires referral'; end if;
  select * into t from tasks where code=p_code and is_active=true;
@@ -20,9 +20,9 @@ begin
  if p_code='welcome' then
    update referrals set status='qualified',qualified_at=now()
    where referred_telegram_id=p_telegram_id and status='pending'
-   returning referrer_telegram_id into claim_status;
-   if claim_status is not null then
-     perform public.apply_gcoin(claim_status,25,'referral_reward','Referral reward: friend completed Welcome task','referral:'||p_telegram_id);
+   returning referrer_telegram_id into inviter;
+   if inviter is not null then
+     perform public.apply_gcoin(inviter,25,'referral_reward','Referral reward: friend completed Welcome task','referral:'||p_telegram_id);
    end if;
  end if;
  return new_balance;
