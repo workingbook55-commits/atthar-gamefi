@@ -38,9 +38,13 @@ input{width:100%;background:#100b1b;border:1px solid var(--line);border-radius:1
 <section id="profile" class="page"><div class="section-head"><h2>👤 Profile</h2></div><div class="panel profile"><div class="avatar">👤</div><div><strong>Guest Player</strong><div class="muted">Telegram account not connected</div></div></div><div class="panel"><div class="row"><span class="muted">User ID</span><strong>—</strong></div><hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><div class="row"><span class="muted">Member since</span><strong>—</strong></div></div><div class="notice">Open NatThar from its Telegram bot to enable secure account sign-in.</div></section>
 </main>
 <nav class="nav"><div class="navin"><button class="active" data-go="home"><span>⌂</span>Home</button><button data-go="games"><span>🎮</span>Games</button><button data-go="leaderboard"><span>🏆</span>Ranks</button><button data-go="wallet"><span>💎</span>Wallet</button><button data-go="profile"><span>👤</span>Profile</button></div></nav>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
+const tg=window.Telegram?.WebApp; if(tg){tg.ready();tg.expand();}
 const pages=[...document.querySelectorAll('.page')], nav=[...document.querySelectorAll('.nav button')];
 function go(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));nav.forEach(b=>b.classList.toggle('active',b.dataset.go===id));window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>go(el.dataset.go)));
+async function loadTelegramProfile(){if(!tg?.initData)return;try{const r=await fetch('/api/me',{headers:{'x-telegram-init-data':tg.initData}});if(!r.ok)return;const {user}=await r.json();const name=[user.first_name,user.last_name].filter(Boolean).join(' ');const profile=document.querySelector('#profile .profile');if(profile){profile.querySelector('strong').textContent=name||user.username||'Player';profile.querySelector('.muted').textContent=user.username?'@'+user.username:'Telegram player';}const balance=document.querySelector('#wallet .balance');if(balance)balance.innerHTML=Number(user.gcoin_balance||0).toLocaleString()+' <span class="coin">GCOIN</span>';const homeBalance=document.querySelector('#home .balance');if(homeBalance)homeBalance.innerHTML=Number(user.gcoin_balance||0).toLocaleString()+' <span class="coin">GCOIN</span>';}catch(e){console.warn('Telegram profile unavailable',e);}}
+loadTelegramProfile();
 document.querySelectorAll('.tabs .tab').forEach(t=>t.addEventListener('click',()=>{t.parentElement.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active')}));
 </script></body></html>
