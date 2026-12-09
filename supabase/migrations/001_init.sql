@@ -22,3 +22,19 @@ begin
 end;$$;
 revoke all on function public.apply_gcoin(text,bigint,text,text,text) from public,anon,authenticated;
 grant execute on function public.apply_gcoin(text,bigint,text,text,text) to service_role;
+
+-- Claiming a task and crediting its reward happen in one transaction.
+create or replace function public.claim_task(p_telegram_id text,p_code text) returns bigint
+language plpgsql security definer set search_path=public as $$
+declare t tasks%rowtype; new_balance bigint;
+begin
+ select * into t from tasks where code=p_code and is_active=true;
+ if not found then raise exception 'task not found'; end if;
+ insert into task_claims(task_id,telegram_id,status) values(t.id,p_telegram_id,'approved')
+ on conflict(task_id,telegram_id) do nothing;
+ if not found then raise exception 'already claimed'; end if;
+ new_balance := public.apply_gcoin(p_telegram_id,t.reward,'task_reward','Task reward: '||t.title,'task:'||t.id::text||':'||p_telegram_id);
+ return new_balance;
+end; $$;
+revoke all on function public.claim_task(text,text) from public,anon,authenticated;
+grant execute on function public.claim_task(text,text) to service_role;
