@@ -5,6 +5,7 @@ begin
  if p_referrer_id is null or p_referred_id is null or p_referrer_id=p_referred_id then return false; end if;
  if length(p_referrer_id)>20 or p_referrer_id !~ '^[0-9]+$' or length(p_referred_id)>20 or p_referred_id !~ '^[0-9]+$' then return false; end if;
  if not exists(select 1 from profiles where telegram_id=p_referrer_id) or not exists(select 1 from profiles where telegram_id=p_referred_id) then return false; end if;
+ if exists(select 1 from task_claims tc join tasks t on t.id=tc.task_id where tc.telegram_id=p_referred_id and t.code='welcome') then return false; end if;
  insert into referrals(referrer_telegram_id,referred_telegram_id,status)
  values(p_referrer_id,p_referred_id,'pending') on conflict(referred_telegram_id) do nothing;
  return found;
