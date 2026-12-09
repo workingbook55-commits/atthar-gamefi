@@ -40,7 +40,7 @@ begin
  if not found then raise exception 'task not found'; end if;
  if p_approved then
    update task_claims set status='approved' where id=c.id;
-   new_balance:=public.apply_gcoin(c.telegram_id,t.reward,'task_reward','Approved task: '||t.title,'task:'||t.id::text||':'||c.telegram_id);
+   new_balance:=public.apply_gcoin(c.telegram_id,t.reward,'task_reward','Approved task: '||t.title||' by admin '||p_admin_id,'task:'||t.id::text||':'||c.telegram_id);
  else
    update task_claims set status='rejected' where id=c.id;
    select gcoin_balance into new_balance from profiles where telegram_id=c.telegram_id;
