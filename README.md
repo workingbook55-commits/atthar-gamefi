@@ -9,3 +9,7 @@ Telegram Mini App foundation: mobile-first frontend, Express API, Supabase Postg
 4. Test API health, Telegram authentication, profiles, wallet and leaderboard before enabling rewards.
 
 GCOIN is virtual in-app currency only. No cash deposit, withdrawal, paid staking or real-money gambling is enabled. Rewards must be validated server-side. Keep the Supabase service-role key server-only.
+## Referral setup
+5. Set `TELEGRAM_BOT_USERNAME` (without @) to your actual bot username. Invite links use Telegram's `?start=<telegram_id>` deep link.
+6. Apply `supabase/migrations/002_referrals.sql` after the initial migration. A referral is registered from the authenticated Telegram start parameter. It qualifies only when the invited player claims the Welcome task; the inviter receives 25 virtual GCOIN once.
+7. Wallet history is read from the server-side ledger. Never expose the service-role key to the browser.
