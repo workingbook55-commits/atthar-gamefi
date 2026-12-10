@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NATTHAR · Payment Demo</title>
+<style>
+:root{color-scheme:dark;--bg:#100d1c;--panel:#1b1630;--line:#393052;--gold:#e8c46a;--muted:#aaa2bd;--green:#69d6a1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#30204b 0,#100d1c 58%);color:#f8f4ff;font:15px system-ui,sans-serif;padding:24px 14px 48px}
+main{max-width:760px;margin:auto}.tag{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:800}.warning{border:1px solid #80632b;background:#3a2b17;color:#ffe4a5;padding:12px 14px;border-radius:12px;margin:16px 0}
+h1{margin:8px 0 4px;font-size:30px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.card{background:#1b1630;border:1px solid var(--line);border-radius:17px;padding:17px}.metric{font-size:25px;font-weight:800;color:var(--gold);margin-top:6px}
+.tabs{display:flex;gap:8px;margin:18px 0}.tabs button{flex:1}.btn{border:1px solid #51446d;background:#2a2240;color:white;border-radius:11px;padding:12px 14px;font-weight:700;cursor:pointer}.btn.active,.primary{background:linear-gradient(135deg,#d6ad4e,#f0d88e);color:#21172b;border:0}.panel{background:#1b1630;border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:12px}
+label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}input,select{width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#100d1c;color:white;font:inherit}button{font:inherit}.wide{width:100%;margin-top:14px}.notice{padding:11px;border-radius:10px;background:#27203b;color:#d9d0ec;margin-top:12px;line-height:1.5}.status{font-size:12px;border-radius:30px;padding:5px 9px;background:#45351d;color:#ffdc8c}.item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.hide{display:none}.foot{font-size:12px;color:var(--muted);margin-top:24px;line-height:1.6}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}h1{font-size:25px}}
+</style></head>
+<body><main>
+<div class="tag">NATTHAR MINI APP · SANDBOX</div><h1>Payment Center</h1><div class="muted">Wallet · Deposit · Withdrawal</div>
+<div class="warning"><b>DEMO ONLY — နမူနာစမ်းသပ်ရန်သာ</b><br>တကယ့်ငွေ မလွှဲပါ။ Payment Provider မချိတ်ထားပါ။ လက်ကျန်နှင့် လုပ်ဆောင်ချက်အားလုံးသည် ဤ browser ထဲက ယာယီနမူနာဒေတာသာ ဖြစ်သည်။</div>
+<div class="grid"><div class="card"><div class="muted">Demo GCOIN Balance</div><div class="metric" id="balance">12,500</div></div><div class="card"><div class="muted">Demo MMK Balance</div><div class="metric" id="cash">0 MMK</div></div></div>
+<div class="tabs"><button class="btn active" data-tab="deposit">ငွေသွင်း</button><button class="btn" data-tab="withdraw">ငွေထုတ်</button><button class="btn" data-tab="history">မှတ်တမ်း</button></div>
+<section id="deposit" class="panel"><h2>Demo Deposit</h2><div class="muted">နမူနာငွေပေးချေမှုတစ်ခု ဖန်တီးပါ</div>
+<label>Payment Method</label><select id="method"><option>KBZPay (Demo)</option><option>WavePay (Demo)</option><option>MMQR (Demo)</option><option>Telegram Stars (Demo)</option></select>
+<label>Amount (MMK)</label><input id="depositAmount" type="number" min="1000" max="1000000" step="500" value="5000">
+<label>ရရှိမည့် GCOIN (နမူနာနှုန်း 1 MMK = 1 GCOIN)</label><input id="coinPreview" value="5000 GCOIN" readonly>
+<button class="btn primary wide" id="makeDeposit">နမူနာ Deposit တင်မယ်</button><div class="notice">အမှန်တကယ် payment မဖြစ်ပါ။ Demo request အဖြစ်သာ မှတ်တမ်းတင်မည်။</div></section>
+<section id="withdraw" class="panel hide"><h2>Demo Withdrawal</h2><div class="muted">စမ်းသပ်ထုတ်ယူရန် request တင်ပါ</div>
+<label>ထုတ်ယူမည့် GCOIN</label><input id="withdrawAmount" type="number" min="1000" max="100000" step="500" value="2000">
+<label>လက်ခံမည့်နည်းလမ်း</label><select id="payout"><option>KBZPay (Demo)</option><option>WavePay (Demo)</option></select>
+<label>လက်ခံအကောင့် (နမူနာသာ)</label><input id="account" placeholder="09xxxxxxxxx">
+<button class="btn primary wide" id="makeWithdraw">နမူနာ Withdrawal တင်မယ်</button><div class="notice">ငွေမထုတ်ပေးပါ။ Request status ကို Pending Demo အဖြစ်သာ ပြမည်။</div></section>
+<section id="history" class="panel hide"><h2>Transaction History</h2><div id="historyList" class="muted">မှတ်တမ်းမရှိသေးပါ။</div></section>
+<div class="foot">NATTHAR isolated demo branch · No database writes · No payment API · No Telegram user data · Do not enter real payment credentials.</div>
+</main>
+<script>
+let balance=12500,cash=0,items=[];
+const $=id=>document.getElementById(id);
+function render(){ $('balance').textContent=balance.toLocaleString();$('cash').textContent=cash.toLocaleString()+' MMK';$('historyList').innerHTML=items.length?items.map(x=>'<div class="item"><span>'+x.type+'<br><small class="muted">'+x.detail+'</small></span><span class="status">'+x.status+'</span></div>').join(''):'မှတ်တမ်းမရှိသေးပါ။';}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['deposit','withdraw','history'].forEach(id=>$(id).classList.toggle('hide',id!==b.dataset.tab));});
+$('depositAmount').oninput=()=>{$('coinPreview').value=(Math.max(0,Number($('depositAmount').value)||0)).toLocaleString()+' GCOIN';};
+$('makeDeposit').onclick=()=>{const n=Number($('depositAmount').value);if(!Number.isSafeInteger(n)||n<1000||n>1000000)return alert('1,000 မှ 1,000,000 MMK အတွင်း ထည့်ပါ။');items.unshift({type:'DEPOSIT · '+n.toLocaleString()+' MMK',detail:$('method').value,status:'PENDING DEMO'});render();alert('Demo deposit request ဖန်တီးပြီးပါပြီ။ တကယ့်ငွေ မလွှဲထားပါ။');};
+$('makeWithdraw').onclick=()=>{const n=Number($('withdrawAmount').value);if(!Number.isSafeInteger(n)||n<1000||n>100000||n>balance)return alert('ပမာဏကို စစ်ဆေးပါ။ Demo balance ထက် မကျော်ရပါ။');if($('account').value.trim().length<5)return alert('နမူနာအကောင့်စာသား ထည့်ပါ။');items.unshift({type:'WITHDRAW · '+n.toLocaleString()+' GCOIN',detail:$('payout').value+' · Demo account',status:'PENDING DEMO'});render();alert('Demo withdrawal request ဖန်တီးပြီးပါပြီ။ ငွေမထုတ်ပေးထားပါ။');};
+render();
+</script></body></html>
